@@ -3,79 +3,115 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="shortcut icon" href="./img/check-square-fill.svg" type="image/x-icon">
-  <!-- Fontes -->
+  <title>Todo List</title>
+  <link rel="icon" href="./img/check-square-fill.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=B612&family=Fira+Sans&family=Inter:wght@200&family=Montserrat:wght@600&family=Oswald:wght@600&display=swap" rel="stylesheet">
-  <!-- Fontes -->
-  <!-- BOotstrap -->
-  <!-- JavaScript Bundle with Popper BOotstrap-->
-
-  <!-- CSS only BOotstrap-->
-
-  <!-- Css -->
-  <link rel="stylesheet" href="./css/Style/style.css">
-  <link rel="stylesheet" href="./css/Media/styleMedia.css">
-  <link rel="stylesheet" href="./css/Style/styleInput.css">
-  <link rel="stylesheet" href="./css/Media/styleInputMedia.css">
-
-
-
-
-  <title>Todo List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <script>
+    // Aplica o tema antes da primeira pintura, para a tela não piscar
+    try {
+      const tema = localStorage.getItem("todolist.theme");
+      if (tema) document.documentElement.dataset.theme = tema;
+    } catch (e) { /* sem armazenamento: segue o tema do sistema */ }
+  </script>
 </head>
 
 <body>
-  <!-- Tittle-->
-  <header class="title-todo">
-    <div class=" title-todo-text">
-      <h3>Todo List</h3>
-    </div>
-    <!-- Tittle-->
-    <!-- Header Input-->
-  </header>
-  <div class="new-task">
-    <form id="new-task-form">
-      <input type="text" name="new-task-input" id="new-task-input" placeholder="Register your task" />
-      <div class="submit-button">
-        <input type="submit" id="new-task-submit" value="+ Add task">
+  <!-- Ícones (Bootstrap Icons) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-trash" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 16 16"><path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.565.565 0 0 0-.163-.505L1.71 6.745l4.052-.576a.525.525 0 0 0 .393-.288L8 2.223l1.847 3.658a.525.525 0 0 0 .393.288l4.052.575-2.906 2.77a.565.565 0 0 0-.163.506l.694 3.957-3.686-1.894a.503.503 0 0 0-.461 0z"/></symbol>
+    <symbol id="i-starfill" viewBox="0 0 16 16"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 16 16"><path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/><path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5v11z"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 16 16"><path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z"/><path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 16 16"><circle cx="5.5" cy="3.5" r="1.2"/><circle cx="5.5" cy="8" r="1.2"/><circle cx="5.5" cy="12.5" r="1.2"/><circle cx="10.5" cy="3.5" r="1.2"/><circle cx="10.5" cy="8" r="1.2"/><circle cx="10.5" cy="12.5" r="1.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9m0-9l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 16 16"><path d="M8 4.5V8l2.5 1.5M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 16 16"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1.3v11.4a5.7 5.7 0 0 1 0-11.4z"/></symbol>
+  </svg>
+
+  <div class="page">
+    <main id="main">
+      <!-- O bloco do título também é a barra de progresso -->
+      <header class="title" id="progress" role="progressbar" aria-label="Tarefas concluídas" aria-valuemin="0">
+        <div class="title-fill" id="progress-fill"></div>
+        <h1>Todo List</h1>
+        <p id="progress-text"></p>
+      </header>
+
+      <form id="new-task-form" class="new-task" autocomplete="off" novalidate>
+        <input type="text" id="new-task-input" aria-label="Nova tarefa" aria-describedby="new-task-error"
+          placeholder="O que precisa ser feito?" maxlength="200">
+        <label class="date-field">Prazo <input type="date" id="new-task-due"></label>
+        <button type="submit" class="primary">Adicionar</button>
+        <p id="new-task-error" class="field-error" role="alert"></p>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar tarefas">
+          <button type="button" data-filter="all">Todas</button>
+          <button type="button" data-filter="today">Para hoje</button>
+          <button type="button" data-filter="star">Importantes</button>
+        </div>
+        <input type="search" id="search" placeholder="Buscar tarefa" aria-label="Buscar tarefa">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <svg><use href="#i-contrast" /></svg>
+        </button>
+        <button type="button" class="icon-btn" id="history-open" aria-label="Abrir histórico" title="Histórico">
+          <svg><use href="#i-clock" /></svg>
+        </button>
       </div>
-    </form>
-  </div>
-  <!-- Header Input-->
-  <!-- Tasks Input-->
-  <!---->
 
+      <section class="sheet" aria-labelledby="open-title">
+        <h2 id="open-title">A fazer <span id="open-count"></span></h2>
+        <ul class="task-list" id="open-list" data-done="false"></ul>
+        <p class="empty" id="open-empty"></p>
+      </section>
 
-  <div class="alert" role="alert">
-  </div>
+      <section class="sheet sheet-done" id="done-section" aria-labelledby="done-title">
+        <div class="sheet-head">
+          <h2 id="done-title">Concluídas <span id="done-count"></span></h2>
+          <button type="button" class="text-btn" id="clear-done">Excluir concluídas</button>
+        </div>
+        <ul class="task-list" id="done-list" data-done="true"></ul>
+        <p class="empty drop-hint">Solte aqui para concluir</p>
+      </section>
+    </main>
 
-
-  <div class=" container-tasks">
-    <div class="background-tasks">
-      <div id="tasks">
-
-        <!--
-        <div class="tableRow">
-          <div id="tableColumm1">
-            <input type="text" class="input-tableColumm1" value="" placeholder="Nome">
-          </div>
-          <div id="tableColumm7">
-            <button id="edit">Edit</button>
-            <button id="editErase">Erase</button>
-          </div>
-          
+    <aside id="history" aria-labelledby="history-title">
+      <div class="sheet-head">
+        <h2 id="history-title">Histórico</h2>
+        <button type="button" class="icon-btn" id="history-close" aria-label="Fechar histórico">
+          <svg><use href="#i-x" /></svg>
+        </button>
       </div>
-      -->
+      <div class="history-tools">
+        <select id="history-filter" aria-label="Filtrar histórico">
+          <option value="all">Todas as ações</option>
+          <option value="created">Criadas</option>
+          <option value="done">Concluídas</option>
+          <option value="edited">Editadas</option>
+          <option value="moved">Movidas</option>
+          <option value="deleted">Excluídas</option>
+        </select>
+        <button type="button" class="text-btn" id="history-clear">Limpar histórico</button>
       </div>
-      <!-- Tasks Input-->
-    </div>
+      <div id="history-list"></div>
+    </aside>
   </div>
-  <script src="./scripts/javascript.js"></script>
-  <script src="./scripts/scriptAlert.js"></script>
+
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toast-text"></span>
+    <button type="button" id="toast-undo">Desfazer</button>
+  </div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <script src="./scripts/store.js"></script>
+  <script src="./scripts/drag.js"></script>
+  <script src="./scripts/app.js"></script>
 </body>
 
 </html>
